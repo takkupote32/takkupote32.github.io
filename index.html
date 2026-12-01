@@ -6,29 +6,43 @@
   <title>takkupote32 | Web Tools</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.06), transparent 40%),
+                     radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.06), transparent 40%);
       --surface: #ffffff;
+      --surface-hover: #ffffff;
       --text-main: #0f172a;
       --text-sub: #475569;
       --text-muted: #64748b;
-      --border: #cbd5e1;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --tag-bg: #eff6ff;
-      --tag-text: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
     }
 
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
+      --bg: #0b1120;
+      --bg-gradient: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.12), transparent 45%),
+                     radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.08), transparent 45%);
+      --surface: #131c31;
+      --surface-hover: #18233c;
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
-      --border: #334155;
+      --border: #1e293b;
+      --border-hover: #334155;
       --accent: #3b82f6;
       --accent-hover: #60a5fa;
-      --tag-bg: #172554;
-      --tag-text: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --tag-bg: #1e293b;
+      --tag-text: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px -5px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -40,182 +54,306 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.6;
-      padding: 2rem 1rem 4rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
-      max-width: 1000px;
+      width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      flex: 1;
     }
 
+    /* Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2rem;
+      margin-bottom: 3rem;
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-weight: 700;
-      color: var(--text-sub);
+      font-size: 0.95rem;
+      color: var(--text-main);
       text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .brand:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
     }
 
     .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       background: var(--surface);
-      color: var(--text-main);
+      color: var(--text-sub);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 500;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
     }
 
+    .theme-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
     header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
 
     header h1 {
-      font-size: 2rem;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
       font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
     }
 
     header p {
       color: var(--text-sub);
+      font-size: 1rem;
     }
 
+    /* Search */
     .search-box {
+      position: relative;
       max-width: 480px;
-      margin: 1.25rem auto 0;
+      margin: 1.75rem auto 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
     }
 
     .search-box input {
       width: 100%;
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem 0.85rem 2.75rem;
       font-size: 0.95rem;
       background: var(--surface);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Grid & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 1.25rem;
-      margin-top: 1.5rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
+      border-radius: 16px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
     }
 
     .card-top {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
     }
 
     .icon {
-      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      flex-shrink: 0;
     }
 
     .card h2 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
     .slug {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: var(--text-muted);
+      margin-top: 0.15rem;
     }
 
     .desc {
       color: var(--text-sub);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.15rem;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
     .tag {
       background: var(--tag-bg);
       color: var(--tag-text);
       font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
+      font-weight: 500;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
     }
 
     .actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.5rem;
+      gap: 0.6rem;
       border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
+      padding-top: 1rem;
+    }
+
+    .btn-sub, .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      transition: all 0.2s ease;
     }
 
     .btn-sub {
       color: var(--text-sub);
-      text-decoration: none;
-      font-size: 0.85rem;
-      padding: 0.45rem 0.75rem;
+      background: transparent;
       border: 1px solid var(--border);
-      border-radius: 8px;
+    }
+
+    .btn-sub:hover {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+      background: var(--tag-bg);
     }
 
     .btn-main {
       background: var(--accent);
       color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
+      border: 1px solid transparent;
     }
 
     .btn-main:hover {
       background: var(--accent-hover);
     }
 
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      margin-top: 3.5rem;
+      padding: 1.5rem;
       color: var(--text-muted);
       font-size: 0.85rem;
+      border-top: 1px solid var(--border);
     }
 
     footer a {
       color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="topbar">
-      <a class="brand" href="https://github.com/takkupote32" target="_blank" rel="noopener noreferrer">@takkupote32</a>
-      <button id="themeBtn" class="theme-btn" type="button">ダーク切替</button>
+      <a class="brand" href="https://github.com/takkupote32" target="_blank" rel="noopener noreferrer">
+        <span>@takkupote32</span>
+      </a>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">ダーク</span>
+      </button>
     </nav>
 
     <header>
       <h1>Web Tools Portal</h1>
       <p>公開中の自作Webツール一覧</p>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="ツール名や説明で検索...">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="ツール名・キーワードで検索...">
       </div>
     </header>
 
@@ -263,31 +401,63 @@
       </article>
     </main>
 
-    <footer>
-      <p>Hosted on GitHub Pages &bull; <a href="https://github.com/takkupote32" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
-    </footer>
+    <div id="emptyState" class="empty-state">
+      該当するツールが見つかりませんでした。
+    </div>
   </div>
+
+  <footer>
+    <p>Hosted on GitHub Pages &bull; <a href="https://github.com/takkupote32" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+  </footer>
 
   <script>
     (function () {
       var searchInput = document.getElementById("searchInput");
       var themeBtn = document.getElementById("themeBtn");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
       var cards = document.querySelectorAll("#toolGrid .card");
+      var emptyState = document.getElementById("emptyState");
 
-      if (searchInput) {
-        searchInput.addEventListener("input", function () {
-          var q = searchInput.value.toLowerCase().replace(/^\s+|\s+$/g, "");
-          for (var i = 0; i < cards.length; i++) {
-            var text = (cards[i].getAttribute("data-search") || cards[i].textContent || "").toLowerCase();
-            cards[i].style.display = (!q || text.indexOf(q) !== -1) ? "" : "none";
-          }
-        });
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "ライト";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "ダーク";
+        }
+      }
+
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
       }
 
       if (themeBtn) {
         themeBtn.addEventListener("click", function () {
           var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-          document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+          applyTheme(isDark ? "light" : "dark");
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          var q = searchInput.value.toLowerCase().replace(/^\s+|\s+$/g, "");
+          var visibleCount = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var text = (cards[i].getAttribute("data-search") || cards[i].textContent || "").toLowerCase();
+            var match = !q || text.indexOf(q) !== -1;
+            cards[i].style.display = match ? "" : "none";
+            if (match) visibleCount++;
+          }
+          if (emptyState) {
+            emptyState.style.display = visibleCount === 0 ? "block" : "none";
+          }
         });
       }
     })();
